@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CatShack Chickens: 3D prints for the coop, the workbench and the science fair</title>
+  <meta name="description" content="Printable coop gear, chicken-themed physics demos and classroom models. Free print files, checked sources, and nothing that touches feed or water.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CatShack Chickens">
+  <meta property="og:description" content="Printable coop gear, chicken-themed physics demos and classroom models.">
+  <meta property="og:url" content="https://rotblauer.github.io/chicken3d/">
+  <meta property="og:image" content="https://rotblauer.github.io/chicken3d/assets/social-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="module" src="assets/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#flock">Skip to the prints</a>
+
+  <header class="top">
+    <a class="brand" href="#top" aria-label="CatShack Chickens, back to top">
+      <span data-mark></span>
+      <span class="brand-name">CatShack <b>Chickens</b></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#flock">Starter flock</a>
+      <a href="#roost">On the roost</a>
+      <a href="#rules">House rules</a>
+      <a href="#print">Print notes</a>
+      <a href="#sources">Sources</a>
+      <a class="nav-repo" data-repo href="https://github.com/rotblauer/chicken3d">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">3D prints for a backyard flock</p>
+        <h1>Printable things for the coop, the workbench and the science fair.</h1>
+        <p class="lede">
+          <span data-count="all">Thirty-five</span> ideas, <span data-count="ready">nine</span> of them modelled, checked and
+          ready to download. Coop gear that stays clear of feed and water, physics demos that look like cheating, and
+          models for hatching season.
+        </p>
+        <p class="actions">
+          <a class="btn" href="#flock">See the starter flock</a>
+          <a class="btn quiet" href="#roost">Browse every idea</a>
+        </p>
+        <ul class="tally" aria-label="At a glance">
+          <li><b data-count="ready">9</b> ready to print</li>
+          <li><b data-count="roost">26</b> on the roost</li>
+          <li><b>0</b> feeders or drinkers</li>
+        </ul>
+      </div>
+      <div class="hero-art" data-hero aria-hidden="true"></div>
+    </section>
+
+    <section id="flock" class="band">
+      <div class="heading">
+        <p class="eyebrow">Ready to print</p>
+        <h2>The starter flock</h2>
+        <p>Modelled in CAD, checked for printing on a 256 mm bed, and simulated where the physics is the point. Open one to turn it over in 3D and download the files. Nobody has printed these yet, so <a data-issues href="https://github.com/rotblauer/chicken3d/issues">be the first and say how it went</a>.</p>
+      </div>
+      <div class="grid big" data-grid="ready"></div>
+    </section>
+
+    <section id="roost" class="band">
+      <div class="heading">
+        <p class="eyebrow">Not modelled yet</p>
+        <h2>On the roost</h2>
+        <p>The rest of the brainstorm. Each card says what the thing is and why it earns a place. Open one and ask for it to be built next.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter ideas by aisle" data-filters></div>
+      <div class="grid" data-grid="roost"></div>
+    </section>
+
+    <section id="rules" class="band">
+      <div class="heading">
+        <p class="eyebrow">Before you print</p>
+        <h2>House rules</h2>
+        <p>Chickens taste everything and plastic is forever. These are the rules every design here is drawn to.</p>
+      </div>
+      <ol class="rules">
+        <li>
+          <h3>Nothing touches feed or water</h3>
+          <p>Layer lines hold grime, and nobody certifies hobby filament for food. Feeders and drinkers stay store-bought.</p>
+        </li>
+        <li>
+          <h3>Chunky, or out of reach</h3>
+          <p>Parts that live inside the coop are drawn thick, with no thin tabs, beads or bright loose bits. Anything fiddly mounts outside the run.</p>
+        </li>
+        <li>
+          <h3>Plastic is not predator-proofing</h3>
+          <p>A raccoon can break a printed latch. Doors, locks and perimeter mesh stay steel.</p>
+        </li>
+        <li>
+          <h3>Pick the plastic for the place</h3>
+          <p>PETG inside the coop: tough, and it takes a hose. ASA for full sun. PLA is for indoor things that only sit there. It sags in a hot car, goes brittle outdoors and snaps where PETG would bend, so demo parts that get pulled about are PETG too.</p>
+        </li>
+        <li>
+          <h3>Coins stay sealed</h3>
+          <p>Two demos use pennies or nickels as ballast, sealed inside the plastic as it prints: at least 2 mm of it all round, and no lid to open. Loose coins and small parts are not for children under three.</p>
+        </li>
+        <li>
+          <h3>Have someone check it</h3>
+          <p>These are hobby designs: modelled and simulated, not lab tested, and not yet printed by anyone. Each card lists its safety notes. Have a qualified adult look over anything that carries weight or goes to a child before it is used.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="print" class="band">
+      <div class="heading">
+        <p class="eyebrow">Bambu Lab P2S, 0.4 mm nozzle</p>
+        <h2>Print notes</h2>
+        <p>Every part fits a 256 mm bed. The 3MF files carry their own walls, infill and colours; these are the settings behind them if you slice the STLs yourself. Printing all nine takes about 1.65 kg of filament: roughly 1.1 kg of PETG and 560 g of PLA.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Where it lives</th><th scope="col">Filament</th><th scope="col">Layers</th><th scope="col">Walls and infill</th><th scope="col">Worth knowing</th></tr>
+          </thead>
+          <tbody data-print-rows>
+            <tr><th scope="row">Roost brackets</th><td>PETG</td><td>0.20 mm</td><td>5 walls, 50%</td><td>They carry the flock, so the strength is in the walls. Never PLA: it sags in a hot coop. Hens only: the limit is 15 kg on each bracket.</td></tr>
+            <tr><th scope="row">Other coop gear</th><td>PETG</td><td>0.20 mm</td><td>3 walls, 20 to 25%</td><td>The candler cup takes 4 walls and 40% in a dark PETG, to keep light from leaking through it. The Egg Armor prints solid, 4 walls and 100%, so that a broken egg has no hollow to seep into.</td></tr>
+            <tr><th scope="row">Sign and name plate</th><td>PETG or ASA</td><td>0.20 mm</td><td>3 walls, 15%</td><td>One object, two filaments. It prints face up, so the colour only changes in the last 1.2 mm.</td></tr>
+            <tr><th scope="row">Demo parts that get handled</th><td>PETG</td><td>0.20 mm</td><td>solid, 100%</td><td>The rooster, the scale’s beam and pan, the yolk weight, and the Stand-Up Egg’s bowl and cap with their 2.5 mm walls. Their weight is part of the physics, and PETG is meant to bend where PLA would snap.</td></tr>
+            <tr><th scope="row">Rolling eggs</th><td>PLA</td><td>0.20 mm</td><td>solid, 100%</td><td>A part-hollow egg carries its weight in the wrong place and will not roll true.</td></tr>
+            <tr><th scope="row">Coins sealed in</th><td>PETG</td><td>0.20 mm</td><td>solid, 100%</td><td>Add a pause in the slicer: 12.4 mm up for the scale beam (five nickels in each pocket), 15.0 mm up for the yolk (eight pennies). The nozzle and bed stay hot, so use tweezers.</td></tr>
+            <tr><th scope="row">Demo stands</th><td>PLA scale, PETG perch</td><td>0.20 mm</td><td>4 walls, 30 to 100%</td><td>The two bases are heavy on purpose, because their weight is what keeps each stand upright: 60% for the scale’s, solid for the perch’s. The scale’s upright and the perch’s post are 30%. The ramp is lighter still: 2 walls, 8%.</td></tr>
+            <tr><th scope="row">Anything in full sun</th><td>ASA</td><td>0.20 mm</td><td>as above</td><td>The P2S has no chamber heater, so keep the door shut and add a brim to big flat parts. ASA gives off fumes as it prints, so air the room.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sources" class="band">
+      <div class="heading">
+        <p class="eyebrow">Show your work</p>
+        <h2>Sources</h2>
+        <p>The science on these cards comes from somewhere. Each reference was checked against the publisher’s record.</p>
+      </div>
+      <ol class="sources" data-sources></ol>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span data-mark></span>
+    <p>
+      Made at the CatShack. Files are shared as they are, with no promise that they suit your coop, your printer or your hens.
+      <a data-repo href="https://github.com/rotblauer/chicken3d">Source and print files on GitHub</a>.
+      Models, pictures and write-ups are <a data-license="LICENSE-CC-BY-4.0" href="https://github.com/rotblauer/chicken3d/blob/main/LICENSE-CC-BY-4.0">CC BY 4.0</a>;
+      the site’s code is <a data-license="LICENSE-MIT" href="https://github.com/rotblauer/chicken3d/blob/main/LICENSE-MIT">MIT</a>.
+    </p>
+  </footer>
+
+  <dialog id="sheet" aria-labelledby="sheet-title">
+    <button class="close" type="button" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="sheet" data-sheet></div>
+  </dialog>
+
+  <noscript><p class="noscript">This gallery draws itself with JavaScript. The print files are in the <code>docs/models</code> folder of the repository.</p></noscript>
+</body>
+</html>
