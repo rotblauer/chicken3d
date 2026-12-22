@@ -1,17 +1,18 @@
 #!/usr/bin/env node
-// Brings a CAD export of the physics lab into docs/models/physics-lab, so the files the gallery
-// offers always come from one place and are named the same way.
+// Brings a CAD export of one kit into docs/models/<kit>, so the files the gallery offers always
+// come from one place and are named the same way.
 //
-//   node tools/import-lab.mjs <export-dir> [--dry]
+//   node tools/import-kit.mjs physics-lab <export-dir> [--dry] [--out <dir>]
+//   node tools/import-kit.mjs coop-gear <export-dir> [--dry] [--out <dir>]
 //
-// The export folder holds the kit's print plates (*-plate-N.3mf), one folder per demo (rooster,
-// scale, rolloff, standup) with an STL and a STEP of each part in its own axes, and assembled/
-// with one STL of each demo put together. This writes, under docs/models/physics-lab:
+// An export folder holds the kit's print plates (*-plate-N.3mf), an STL and a STEP of each part
+// in its own axes, and assembled/ with an STL of each item put together. This writes:
 //   <plate>.3mf            the print plates, renamed for what is on them
-//   <part>.stl             every printed part in the place it has on its plate
+//   <part>.stl             every printed part, laid as it prints
 //   <part>.step            the CAD file of every printed part
-//   view/<name>.stl        the assembled demos, split by colour, for the viewer and the physics check
+//   view/<name>.stl        the assembled items, split by colour, for the viewer and the physics check
 // It stops short of deleting anything: files that the export no longer accounts for are listed.
+// --dry shows what would be written. --out writes somewhere other than docs/models/<kit>.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
@@ -21,12 +22,14 @@ import { solidFacts, eggRoll } from './mesh-facts.mjs';
 
 const args = process.argv.slice(2);
 const dry = args.includes('--dry');
-const [exportDir] = args.filter((a) => !a.startsWith('--'));
-if (!exportDir) {
-  console.error('usage: node tools/import-lab.mjs <export-dir> [--dry]');
+const outAt = args.indexOf('--out');
+const outArg = outAt >= 0 ? args.splice(outAt, 2)[1] : null;
+const [kit, exportDir] = args.filter((a) => !a.startsWith('--'));
+if (!['physics-lab', 'coop-gear'].includes(kit) || !exportDir) {
+  console.error('usage: node tools/import-kit.mjs physics-lab|coop-gear <export-dir> [--dry] [--out <dir>]');
   process.exit(1);
 }
-const outDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'docs', 'models', 'physics-lab');
+const outDir = path.resolve(outArg ?? path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'docs', 'models', kit));
 const written = [];
 const problems = [];
 
@@ -82,6 +85,59 @@ function readPlate(file) {
   return [...xml.matchAll(/<item\b([^>]*)\/>/g)].map((i) => ({ name: objects.get(attr(i[1], 'objectid')).name, soup: soup(attr(i[1], 'objectid'), mat(attr(i[1], 'transform')), []) }));
 }
 
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const platesIn = (dir) => readdirSync(dir).filter((f) => /-plate-\d+\.3mf$/.test(f)).sort((a, b) => parseInt(a.match(/(\d+)\.3mf/)[1]) - parseInt(b.match(/(\d+)\.3mf/)[1]));
+
+// ---------------------------------------------------------------- the separate surfaces of a mesh
+function shells(pos) {
+  const tris = pos.length / 9;
+  const { lo, hi } = span(pos);
+  const inv = 131071 / Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]);
+  const seen = new Map();
+  const parent = new Int32Array(tris).map((_, i) => i);
+  const find = (x) => { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };
+  for (let c = 0; c < tris * 3; c++) {
+    const key = Math.round((pos[c * 3] - lo[0]) * inv) + Math.round((pos[c * 3 + 1] - lo[1]) * inv) * 131072 + Math.round((pos[c * 3 + 2] - lo[2]) * inv) * 17179869184;
+    const t = (c / 3) | 0;
+    const other = seen.get(key);
+    if (other === undefined) seen.set(key, t);
+    else { const a = find(t), b = find(other); if (a !== b) parent[a] = b; }
+  }
+  const groups = new Map();
+  for (let t = 0; t < tris; t++) { const r = find(t); if (!groups.has(r)) groups.set(r, []); groups.get(r).push(t); }
+  return [...groups.values()].map((ts) => {
+    const soup = new Float64Array(ts.length * 9);
+    ts.forEach((t, i) => { for (let k = 0; k < 9; k++) soup[i * 9 + k] = pos[t * 9 + k]; });
+    return { soup, volume: solidFacts(soup).volume, ...span(soup) };
+  }).sort((a, b) => Math.abs(b.volume) - Math.abs(a.volume));
+}
+const inside = (a, b, slack = 0.01) => [0, 1, 2].every((k) => a.lo[k] >= b.lo[k] - slack && a.hi[k] <= b.hi[k] + slack);
+
+/** Split one assembled STL into its surfaces, name each with `classify`, and write a mesh per name.
+ *  A surface named 'skip' is left out; one that gets no name is reported. */
+function views(file, classify) {
+  if (!existsSync(path.join(exportDir, file))) { problems.push(`no ${file}`); return; }
+  const list = shells(stl(file));
+  const groups = new Map();
+  console.log(`VIEW ${file}: ${list.length} surfaces`);
+  for (const s of list) {
+    const name = classify(s, list);
+    if (!name) { problems.push(`${file}: surface of ${(s.volume / 1000).toFixed(3)} cm3 at ${s.text} not recognised`); continue; }
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name).push(s);
+  }
+  for (const [name, ss] of groups) {
+    if (name === 'skip') continue;
+    const soup = new Float64Array(ss.reduce((n, s) => n + s.soup.length, 0));
+    let o = 0;
+    for (const s of ss) { soup.set(s.soup, o); o += s.soup.length; }
+    writeSTL(path.join(outDir, 'view', `${name}.stl`), soup, 'CatShack Chickens display mesh');
+    console.log(`  view/${name.padEnd(26)} ${String(ss.length).padStart(3)} surfaces ${(ss.reduce((v, s) => v + s.volume, 0) / 1000).toFixed(3).padStart(9)} cm3   ${span(soup).text}`);
+  }
+}
+
+// ================================================================ physics lab
+function importLab() {
 const PLATE_NAMES = [
   [/^Tightrope rooster$/, 'tightrope-rooster'],
   [/^Egg scale dial$/, 'egg-scale-dial'],
@@ -102,10 +158,9 @@ const PART_NAMES = {
   'Stand-up egg bowl': 'standup-egg-bowl', 'Stand-up egg cap': 'standup-egg-cap',
 };
 const EGGS = { 'Hen egg': ['hen', 'egg_hen'], 'Round egg (owl)': ['owl', 'egg_round_owl'], 'Pointed egg (murre)': ['murre', 'egg_murre'] };
-const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 console.log('PLATES');
-const plates = readdirSync(exportDir).filter((f) => /-plate-\d+\.3mf$/.test(f)).sort((a, b) => parseInt(a.match(/(\d+)\.3mf/)[1]) - parseInt(b.match(/(\d+)\.3mf/)[1]));
+const plates = platesIn(exportDir);
 const usedPlateNames = new Set();
 for (const f of plates) {
   const items = readPlate(path.join(exportDir, f));
@@ -161,65 +216,18 @@ for (const dir of ['rooster', 'scale', 'rolloff', 'standup']) {
 }
 
 // ---------------------------------------------------------------- assembled views
-function shells(pos) {
-  const tris = pos.length / 9;
-  const { lo, hi } = span(pos);
-  const inv = 131071 / Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]);
-  const seen = new Map();
-  const parent = new Int32Array(tris).map((_, i) => i);
-  const find = (x) => { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };
-  for (let c = 0; c < tris * 3; c++) {
-    const key = Math.round((pos[c * 3] - lo[0]) * inv) + Math.round((pos[c * 3 + 1] - lo[1]) * inv) * 131072 + Math.round((pos[c * 3 + 2] - lo[2]) * inv) * 17179869184;
-    const t = (c / 3) | 0;
-    const other = seen.get(key);
-    if (other === undefined) seen.set(key, t);
-    else { const a = find(t), b = find(other); if (a !== b) parent[a] = b; }
-  }
-  const groups = new Map();
-  for (let t = 0; t < tris; t++) { const r = find(t); if (!groups.has(r)) groups.set(r, []); groups.get(r).push(t); }
-  return [...groups.values()].map((ts) => {
-    const soup = new Float64Array(ts.length * 9);
-    ts.forEach((t, i) => { for (let k = 0; k < 9; k++) soup[i * 9 + k] = pos[t * 9 + k]; });
-    return { soup, volume: solidFacts(soup).volume, ...span(soup) };
-  }).sort((a, b) => Math.abs(b.volume) - Math.abs(a.volume));
-}
-const inside = (a, b) => [0, 1, 2].every((k) => a.lo[k] >= b.lo[k] - 0.01 && a.hi[k] <= b.hi[k] + 0.01);
-
-function views(demo, classify) {
-  const file = `assembled/${demo}.stl`;
-  if (!existsSync(path.join(exportDir, file))) { problems.push(`no ${file}`); return; }
-  const list = shells(stl(file));
-  const groups = new Map();
-  console.log(`VIEW ${demo}: ${list.length} shells`);
-  for (const s of list) {
-    const name = classify(s, list);
-    if (!name) { problems.push(`${demo}: shell of ${(s.volume / 1000).toFixed(3)} cm3 at ${s.text} not recognised`); continue; }
-    if (!groups.has(name)) groups.set(name, []);
-    groups.get(name).push(s);
-  }
-  for (const [name, ss] of groups) {
-    if (name === 'skip') { written.push('view/skip.stl'); continue; }
-    const soup = new Float64Array(ss.reduce((n, s) => n + s.soup.length, 0));
-    let o = 0;
-    for (const s of ss) { soup.set(s.soup, o); o += s.soup.length; }
-    writeSTL(path.join(outDir, 'view', `${name}.stl`), soup, 'CatShack Chickens display mesh');
-    console.log(`  view/${name.padEnd(18)} ${String(ss.length).padStart(3)} shells ${(ss.reduce((v, s) => v + s.volume, 0) / 1000).toFixed(3).padStart(9)} cm3   ${span(soup).text}`);
-  }
-}
-
 // Rooster: his body and trim are told by volume. The post and its base touch in the assembled
 // model, so they come out as one surface there; their own files share an origin, and are moved
 // to where that surface stands.
 {
   const body = vol('rooster/tightrope_rooster_body.stl');
   const stand = [];
-  views('demo_rooster', (s) => {
+  views('assembled/demo_rooster.stl', (s) => {
     if (near(s.volume, body, 0.004)) return 'rooster-body';
     if (s.volume < 1500) return 'rooster-trim';
     stand.push(s);
     return 'skip';
   });
-  written.splice(written.indexOf('view/skip.stl'), 1);
   const parts = [['rooster-perch', 'rooster/rooster_perch.stl'], ['rooster-base', 'rooster/rooster_perch_base.stl']].filter(([, rel]) => existsSync(path.join(exportDir, rel))).map(([name, rel]) => ({ name, soup: stl(rel) }));
   const all = span(Float64Array.from(parts.flatMap((p) => [...p.soup])));
   const lo = [0, 1, 2].map((a) => Math.min(...stand.map((s) => s.lo[a]))), hi = [0, 1, 2].map((a) => Math.max(...stand.map((s) => s.hi[a])));
@@ -237,7 +245,7 @@ function views(demo, classify) {
 {
   const v = { base: vol('scale/egg_scale_base.stl'), stand: vol('scale/egg_scale_stand.stl'), pan: vol('scale/egg_scale_pan.stl'), dial: vol('scale/egg_scale_dial.stl'), beam: vol('scale/egg_scale_beam.stl') };
   const nickels = Math.PI * (21.21 / 2) ** 2 * 9.75;
-  views('demo_scale', (s, all) => {
+  views('assembled/demo_scale.stl', (s, all) => {
     if (s.volume < 0) return 'scale-beam';
     if (near(s.volume, v.base)) return 'scale-base';
     if (near(s.volume, v.stand)) return 'scale-stand';
@@ -255,7 +263,7 @@ function views(demo, classify) {
   const ramp = vol('rolloff/rolloff_ramp.stl');
   const len = (stem) => span(stl(`rolloff/${stem}_pointed_half.stl`)).hi[2];
   const eggs = [['rolloff-owl', len('egg_round_owl')], ['rolloff-hen', len('egg_hen')], ['rolloff-murre', len('egg_murre')]];
-  views('demo_rolloff', (s) => {
+  views('assembled/demo_rolloff.stl', (s) => {
     if (near(s.volume, ramp)) return 'rolloff-ramp';
     const l = eggRoll(s.soup).length;
     const e = eggs.find(([, want]) => Math.abs(l - want) < 0.4);
@@ -267,7 +275,7 @@ function views(demo, classify) {
   const shell = vol('standup/standup_egg_bowl.stl') + vol('standup/standup_egg_cap.stl');
   const yolk = vol('standup/standup_egg_yolk.stl');
   const pennies = Math.PI * (19.05 / 2) ** 2 * 12.16;
-  views('demo_egg', (s, all) => {
+  views('assembled/demo_egg.stl', (s, all) => {
     if (s.volume < 0) return 'standup-yolk';
     if (near(s.volume, shell)) return 'standup-shell';
     if (near(s.volume, pennies)) return 'standup-pennies';
@@ -287,6 +295,82 @@ function views(demo, classify) {
   writeSTL(path.join(outDir, 'view', 'standup-open-cap.stl'), raise(stl('standup/standup_egg_cap.stl'), rim + 22), 'CatShack Chickens display mesh');
   console.log(`VIEW opened egg: bowl, yolk seated at its rim (${rim.toFixed(1)} mm up), cap lifted 22 mm`);
 }
+
+}
+
+// ================================================================ coop gear
+function importCoop() {
+  // Parts: a STEP of each, and an STL laid as it prints where the export has one.
+  console.log('PARTS');
+  if (!existsSync(path.join(exportDir, 'parts'))) { problems.push('no parts/ folder in the export'); return; }
+  for (const f of readdirSync(path.join(exportDir, 'parts')).filter((n) => n.endsWith('.step')).sort()) {
+    const stem = f.replace(/\.step$/, '');
+    const name = slug(stem);
+    const laid = existsSync(path.join(exportDir, 'on-bed', `${stem}.stl`)) ? `on-bed/${stem}.stl` : `parts/${stem}.stl`;
+    if (!existsSync(path.join(exportDir, laid))) { problems.push(`no STL for ${stem}`); continue; }
+    copy(path.join(exportDir, 'parts', f), path.join(outDir, `${name}.step`));
+    copy(path.join(exportDir, laid), path.join(outDir, `${name}.stl`));
+    console.log(`  ${name.padEnd(24)} ${(vol(laid) / 1000).toFixed(2).padStart(7)} cm3   ${span(stl(laid)).text}   (${laid})`);
+  }
+
+  // Plates: named for what is on them. The sign and name plate are published as their own
+  // two-colour files, so the kit plate that holds both is left out.
+  console.log('PLATES');
+  const PLATE_NAMES = [
+    [/^Roost bracket$/, 'roost-brackets'], [/^Mite Watch sleeve$/, 'mite-watch-sleeve'], [/^Mite Watch drawer$/, 'mite-watch-drawer'],
+    [/^Egg Armor (base|lid)$/, 'egg-armor'], [/^Candler bridge$/, 'candler-bridge'], [/^Candler cup$/, 'candler-cup'],
+    [/^(Coop sign|Hen name)/, null],
+  ];
+  const used = new Set();
+  for (const f of platesIn(exportDir)) {
+    const names = [...new Set(readPlate(path.join(exportDir, f)).map((i) => i.name))];
+    const hits = [...new Set(names.map((n) => PLATE_NAMES.find(([re]) => re.test(n))).map((r) => (r ? r[1] : undefined)))];
+    const label = f.replace(/^.*plate-/, 'plate ').replace('.3mf', '').padEnd(9);
+    if (hits.length !== 1 || hits[0] === undefined) { problems.push(`plate ${f}: cannot name a plate holding ${names.join(', ')}`); continue; }
+    if (hits[0] === null) { console.log(`  ${label} left out: ${names.join(', ')}`); continue; }
+    if (used.has(hits[0])) { problems.push(`plate ${f}: second plate named ${hits[0]}`); continue; }
+    used.add(hits[0]);
+    copy(path.join(exportDir, f), path.join(outDir, `${hits[0]}.3mf`));
+    console.log(`  ${label} -> ${hits[0]}.3mf   ${names.join(', ')}`);
+  }
+  for (const [from, to] of [['coop_sign_two_colour.3mf', 'coop-sign.3mf'], ['name_plate_two_colour.3mf', 'name-plate.3mf']]) {
+    if (!existsSync(path.join(exportDir, from))) { problems.push(`no ${from}`); continue; }
+    copy(path.join(exportDir, from), path.join(outDir, to));
+    console.log(`  ${from} -> ${to}`);
+  }
+
+  // Views. Printed parts are told by their volume; what is left is wood, card or screws.
+  const part = (stem) => vol(`parts/${stem}.stl`);
+  {
+    const bracket = part('roost_bracket');
+    views('assembled/roost_brackets.stl', (s, all) => {
+      if (near(s.volume, bracket, 0.004)) return 'roost-brackets-brackets';
+      if (s.volume > 300e3) return 'roost-brackets-bar';
+      // Small things: lettering stands on a bracket and stays inside its outline; screws stick out of the back.
+      if (all.some((b) => near(b.volume, bracket, 0.004) && inside(s, b, 2))) return 'roost-brackets-brackets';
+      return s.volume < 3e3 ? 'roost-brackets-screws' : null;
+    });
+  }
+  for (const [file, prefix] of [['assembled/mite_watch.stl', 'mite-watch'], ['assembled/mite_watch_open.stl', 'mite-watch-open']]) {
+    const sleeve = part('mite_watch_sleeve'), drawer = part('mite_watch_drawer');
+    views(file, (s) => {
+      if (near(s.volume, sleeve, 0.004)) return `${prefix}-sleeve`;
+      if (near(s.volume, drawer, 0.004)) return `${prefix}-drawer`;
+      if (s.volume > 10e3 && s.hi[2] - s.lo[2] < 6) return `${prefix}-card`;
+      return s.volume < 3e3 ? `${prefix}-screws` : null;
+    });
+  }
+  for (const [file, prefix, stems] of [['assembled/egg_armor.stl', 'egg-armor', { base: 'egg_armor_base', lid: 'egg_armor_lid' }], ['assembled/egg_candler.stl', 'egg-candler', { bridge: 'candler_bridge', cup: 'candler_cup' }]]) {
+    const want = Object.entries(stems).map(([name, stem]) => [name, part(stem)]);
+    views(file, (s) => {
+      const hit = want.find(([, v]) => near(s.volume, v, 0.004));
+      return hit ? `${prefix}-${hit[0]}` : null;
+    });
+  }
+}
+
+if (kit === 'physics-lab') importLab();
+else importCoop();
 
 // ---------------------------------------------------------------- what is left over
 if (existsSync(outDir)) {

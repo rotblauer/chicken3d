@@ -129,7 +129,7 @@ export const ITEMS = [
     what: 'A pendulum balance: a beam rocking on a knife edge, with a hanging egg pan on one arm and ten US nickels sealed inside the other. No spring, no battery, nothing to wear out.',
     why: 'The egg turns the beam until the nickels, swinging outward, push back exactly as hard: two torques in balance. The pan hangs level with the pivot, which makes the needle move the same distance for every gram. A US nickel weighs 5.000 g, so most of the counterweight does not depend on your printer, and you can check the dial yourself: eleven nickels in the pan should read 55 g.',
     whyLabel: 'The physics',
-    refs: ['usda'],
+    refs: ['usda', 'cdcpoultry'],
     model: {
       kit: 'physics-lab',
       views: [
@@ -314,7 +314,7 @@ export const ITEMS = [
     status: 'ready',
     name: 'Lift-Out Roost Brackets',
     hook: 'The roost bar lifts straight out, so cleaning day takes one hand.',
-    what: 'A pair of open-top cradles for a 2×4 laid flat. Screw them to the wall once; after that the bar drops in and lifts out.',
+    what: 'A pair of open-top sockets for the ends of a 2×4 laid flat. Screw one to each wall once; after that the bar drops in and lifts out.',
     why: 'Red mites spend the day in cracks near where hens sleep, and the ends of a fixed roost are the cracks you never get to see. A bar that lifts out can be scraped, checked and scrubbed in the open.',
     whyLabel: 'Why you want it',
     model: {
@@ -334,14 +334,24 @@ export const ITEMS = [
       threeMf: [{ label: 'Both brackets on one plate', file: 'roost-brackets' }],
     },
     print: {
-      chips: ['PETG', 'No supports', '124 g each'],
-      notes: 'PETG, never PLA, which sags in a hot coop. Print it on its wall plate with 5 walls and 50% infill; the strength is in the walls. Each bracket takes four #8 wood screws, the upper pair 3 in long through the cheek posts. Screw into solid framing: thin sheathing alone will not hold it. It is a perch for hens, not a step for people.',
+      chips: ['PETG', 'No supports', '162 g each'],
+      notes: 'PETG, never PLA, which sags in a hot coop. Print it on its wall plate with 5 walls and 50% infill; the strength is in the walls. Each bracket takes four #8 pan-head or washer-head wood screws: two 3 in long through the cheek posts, with a washer under each head, and two 1-1/4 in long low on the plate. All four need solid wood at least 1-1/2 in thick behind them. Where the wall is studs and thin sheathing, screw a 2×4 backer flat across two studs first. Drive each screw until its head seats and no further.',
     },
+    care: [
+      'It is a perch for hens, and it says so on the part. It is not a step, a seat or a handhold. An adult’s weight is several times what a bracket is estimated to carry, and it would break without warning. Where people might lean or climb on the roost, use steel joist hangers or a wooden ledger instead.',
+      'The limit is 15 kg on each bracket, bar included: one pair for a bar up to 4 ft long and six hens. For a longer roost, use two bars on two pairs.',
+      'Lower the bar in; never drop it. Replace a bracket that shows a white line or a crack.',
+      'All four screws reach about 27 mm past the bracket. Check the far side of the wall: no point may show.',
+      'Where children can reach the roost, lock the bar with a #8 × 3/4 in screw through the hole in the cheek, and back it out on cleaning day.',
+    ],
     proof: [
-      ['Load in the stress test', '30 kg on one bracket'],
+      ['Brief load in the stress test', '30 kg on one bracket, both long screws over-driven'],
       ['Estimated margin', '3.7, against a target of 3'],
       ['Sag at that load', 'about 0.6 mm'],
       ['1000 hours at 15 kg', 'estimated margin 3.3'],
+      ['The same, with the screws left over-tight', 'estimated margin 1.6, under the target'],
+      ['An adult stepping on it', 'estimated margin 1.2, which is why it is not a step'],
+      ['Plastic round each screw seat', 'at least 4 mm'],
       ['Room round the bar', '1.25 mm each side'],
     ],
   },
@@ -352,9 +362,9 @@ export const ITEMS = [
     name: 'Mite Watch',
     hook: 'A card under the roost tells you about mites before your hens do.',
     what: 'A flat cassette that holds one 100 × 70 mm piece of 3 mm corrugated cardboard against the underside of the roost bar.',
-    why: 'Poultry red mites feed at night and hide in crevices by day, and the flutes of corrugated card are ideal crevices. Leave a card for two nights, slide it out, tap it over white paper and count. That card size and timing come from a published trap, so this week’s number can be compared with last week’s.',
+    why: 'Poultry red mites feed at night and hide in crevices by day, and the flutes of corrugated card are ideal crevices. Leave a card for two nights, bag it at the roost, then tap it out over white paper outdoors and count. That card size and timing come from a published trap, so this week’s number can be compared with last week’s.',
     whyLabel: 'Why you want it',
-    refs: ['nordenfors2001'],
+    refs: ['nordenfors2001', 'george2015'],
     model: {
       kit: 'coop-gear',
       views: [
@@ -387,13 +397,19 @@ export const ITEMS = [
       ],
     },
     print: {
-      chips: ['PETG', 'No supports', '47 g'],
-      notes: 'Both parts print flat. Screw the sleeve to the underside of the roost bar with two #8 screws; the bar becomes its lid. The drawer pulls straight out past two click fingers. Cut the card 100 × 70 mm from 3 mm corrugated board, and wash your hands after handling a used one.',
+      chips: ['PETG', 'No supports', '56 g'],
+      notes: 'Both parts print flat. Screw the sleeve to the underside of the roost bar with two #8 × 1 in screws; the bar becomes its lid. The drawer pulls straight out past two click fingers. Cut the card 100 × 70 mm from 3 mm corrugated board. Nothing on either part is thinner than 2 mm, in keeping with the rule against thin tabs in the coop.',
     },
+    care: [
+      'Red mites bite people too. Slide the used card into a zip bag at the roost, count it outdoors or after a night in the freezer, and bin it in the sealed bag.',
+      'Wash your hands after handling a used card.',
+      'Use 1 in screws and no longer. They stop about 21 mm short of the top of a 2×4, where the hens’ feet are.',
+    ],
     proof: [
       ['Card it holds', '100 × 70 × 3 mm'],
+      ['Thinnest feature', '2.0 mm'],
       ['Room round the drawer', '0.4 mm each side, 1 mm over the card'],
-      ['Pull to open', 'estimated 6 to 9 N'],
+      ['Pull to open', 'estimates disagree: 3 to 9 N by calculation, 53 N in simulation. A test print should settle it.'],
     ],
   },
   {
@@ -405,6 +421,7 @@ export const ITEMS = [
     what: 'A cat-eared capsule with a belt clip, for the egg you find after the basket has already gone back to the house.',
     why: 'Every keeper has pocketed an egg and then bent down. The capsule takes the squeeze instead of the shell.',
     whyLabel: 'Why you want it',
+    refs: ['cdcpoultry', 'cdcbleach'],
     model: {
       kit: 'coop-gear',
       views: [
@@ -426,13 +443,19 @@ export const ITEMS = [
       threeMf: [{ label: 'Base and lid on one plate', file: 'egg-armor' }],
     },
     print: {
-      chips: ['PETG', 'No supports', '72 g'],
-      notes: 'Base and lid print side by side. The lid screws on in about one turn, and the cat face ends up square to the belt clip when it is tight. Four spring petals inside are meant to hold the egg clear of the wall.',
+      chips: ['PETG', 'No supports', '126 g'],
+      notes: 'Base and lid print side by side, and solid: 4 walls and 100% infill, so that a broken egg has no hollow to seep into. The lid screws on in about one turn, and the cat face ends up square to the belt clip when it is tight. Four spring petals inside are meant to hold the egg clear of the wall.',
     },
+    care: [
+      'Eggs straight from the nest carry germs on the shell. Wash the capsule by hand in warm soapy water after each use, since a dishwasher can warp PETG, and wash your hands too.',
+      'If an egg breaks in it, throw the egg away. Wash and rinse the capsule, sanitize it in 1 tablespoon of unscented household bleach to a gallon of water and let it air dry. A brush cannot reach behind the four petals, so if in doubt throw the capsule away as well.',
+      'It is coop gear and not a toy, whatever the cat face suggests.',
+    ],
     proof: [
       ['Eggs it is drawn for', 'about 41 to 48 mm across'],
       ['Lid thread', '5 mm pitch, about one turn'],
       ['Belt clip gap', '4.5 mm, 3 mm at the lip'],
+      ['Printed solid', '4 walls and 100% infill, about 126 g'],
     ],
   },
   {
@@ -477,12 +500,16 @@ export const ITEMS = [
     },
     print: {
       chips: ['PETG or ASA', 'Two colours', '89 g'],
-      notes: 'Each 3MF is one object with the lettering already on the second filament. It prints face up, so the colour only changes in the last 1.2 mm. Print plate and letters as one piece rather than gluing letters on, so nothing can come loose where hens peck. “Henrietta” is a stand-in: change the name in the STEP file.',
+      notes: 'Each 3MF is one object with the lettering already on the second filament. It prints face up, so the colour only changes in the last 1.2 mm. Print plate and letters as one piece rather than gluing letters on, so that there is no glued letter to come loose where hens peck. Fix both with #8 × 1/2 in screws. “Henrietta” is a stand-in: change the name in the STEP file.',
     },
+    care: [
+      'Use 1/2 in screws on any wall thinner than a 2×4. They reach about 8 mm past the sign and 9 mm past the name plate, so check the far side: no point may show where eggs are collected by feel.',
+      'ASA gives off fumes as it prints. Keep the printer’s door shut and air the room.',
+    ],
     proof: [
       ['Sign', '200 × 120 mm, letters 1.2 mm proud'],
       ['Name plate', '110 × 42 mm'],
-      ['Fixings', 'four #8 screws on the sign, two on the name plate'],
+      ['Fixings', 'four #8 × 1/2 in screws on the sign, two on the name plate'],
     ],
   },
 
@@ -496,6 +523,7 @@ export const ITEMS = [
     what: 'A low bridge that a phone slides under, with a loose cup in the middle that settles onto the phone around its flashlight and seats an egg on top.',
     why: 'In a dark room the shell glows and the inside shows: the air cell at the blunt end, hairline cracks and, in an incubated fertile egg, a spreading web of veins by the end of the first week. Pencil the air cell’s outline on the shell each week and watch it grow as water leaves through the pores.',
     whyLabel: 'The lesson',
+    refs: ['cdcpoultry'],
     model: {
       kit: 'coop-gear',
       views: [
@@ -520,9 +548,14 @@ export const ITEMS = [
       ],
     },
     print: {
-      chips: ['Dark PETG or PLA', 'No supports', '77 g'],
-      notes: 'Print the cup in a dark, opaque filament. Lay the phone face down with its flashlight on, stand the bridge over it and let the cup drop onto the glass. The cup is meant to stop light spilling out sideways; a camera bump can still leave a small gap. Use it in a dark room.',
+      chips: ['Dark PETG', 'No supports', '77 g'],
+      notes: 'Print the cup in a dark, opaque PETG: the phone’s light warms it, and PLA softens sooner. The bridge can be either. With the room light still on, lay the phone face down, stand the bridge over it, let the cup drop onto the glass and set the egg on the cup. Then switch the flashlight on and the room light off. The cup is meant to stop light spilling out sideways; a camera bump can still leave a small gap.',
     },
+    care: [
+      'Do not look down into the lit cup. Set the egg on it before the light goes on: a phone’s flashlight is bright enough to dazzle from that close.',
+      'Switch the light off between eggs. It warms the cup and the egg, and a minute is plenty.',
+      'Raw eggs can carry salmonella. Wash hands after handling them, and throw away an egg that cracks.',
+    ],
     proof: [
       ['Space for the phone', '130 mm wide, 15 mm tall'],
       ['Cup travel', '8 mm, to sit on phones of different thickness'],
@@ -857,5 +890,17 @@ export const SOURCES = {
   mcgeer1990: {
     cite: 'McGeer T (1990). Passive dynamic walking. International Journal of Robotics Research 9(2):62–82.',
     url: 'https://doi.org/10.1177/027836499000900206',
+  },
+  george2015: {
+    cite: 'George DR, Finn RD, Graham KM, Mul MF, Maurer V, Moro CV, Sparagano OAE (2015). Should the poultry red mite Dermanyssus gallinae be of wider concern for veterinary and medical science? Parasites & Vectors 8:178.',
+    url: 'https://doi.org/10.1186/s13071-015-0768-7',
+  },
+  cdcpoultry: {
+    cite: 'Centers for Disease Control and Prevention (2025). Backyard Poultry. Healthy Pets, Healthy People.',
+    url: 'https://www.cdc.gov/healthy-pets/about/backyard-poultry.html',
+  },
+  cdcbleach: {
+    cite: 'Centers for Disease Control and Prevention (2024). How to Safely Clean and Sanitize with Bleach.',
+    url: 'https://www.cdc.gov/natural-disasters/safety/how-to-safely-clean-and-sanitize-with-bleach.html',
   },
 };

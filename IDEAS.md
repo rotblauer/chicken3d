@@ -13,7 +13,7 @@ Hardware for the henhouse. Nothing here touches feed or water.
 
 **The roost bar lifts straight out, so cleaning day takes one hand.**
 
-A pair of open-top cradles for a 2×4 laid flat. Screw them to the wall once; after that the bar drops in and lifts out.
+A pair of open-top sockets for the ends of a 2×4 laid flat. Screw one to each wall once; after that the bar drops in and lifts out.
 
 *Why you want it.* Red mites spend the day in cracks near where hens sleep, and the ends of a fixed roost are the cracks you never get to see. A bar that lifts out can be scraped, checked and scrubbed in the open.
 
@@ -23,7 +23,7 @@ A pair of open-top cradles for a 2×4 laid flat. Screw them to the wall once; af
 
 A flat cassette that holds one 100 × 70 mm piece of 3 mm corrugated cardboard against the underside of the roost bar.
 
-*Why you want it.* Poultry red mites feed at night and hide in crevices by day, and the flutes of corrugated card are ideal crevices. Leave a card for two nights, slide it out, tap it over white paper and count. That card size and timing come from a published trap, so this week’s number can be compared with last week’s. Sources: [6](https://doi.org/10.1603/0022-0493-94.6.1617).
+*Why you want it.* Poultry red mites feed at night and hide in crevices by day, and the flutes of corrugated card are ideal crevices. Leave a card for two nights, bag it at the roost, then tap it out over white paper outdoors and count. That card size and timing come from a published trap, so this week’s number can be compared with last week’s. Sources: [6](https://doi.org/10.1603/0022-0493-94.6.1617), [14](https://doi.org/10.1186/s13071-015-0768-7).
 
 ### Pocket Egg Armor (ready to print)
 
@@ -31,7 +31,7 @@ A flat cassette that holds one 100 × 70 mm piece of 3 mm corrugated cardboard a
 
 A cat-eared capsule with a belt clip, for the egg you find after the basket has already gone back to the house.
 
-*Why you want it.* Every keeper has pocketed an egg and then bent down. The capsule takes the squeeze instead of the shell.
+*Why you want it.* Every keeper has pocketed an egg and then bent down. The capsule takes the squeeze instead of the shell. Sources: [15](https://www.cdc.gov/healthy-pets/about/backyard-poultry.html), [16](https://www.cdc.gov/natural-disasters/safety/how-to-safely-clean-and-sanitize-with-bleach.html).
 
 ### Coop Sign & Name Plate (ready to print)
 
@@ -123,7 +123,7 @@ A flat rooster with a show-bird tail that curls back, down and under him. Set hi
 
 A pendulum balance: a beam rocking on a knife edge, with a hanging egg pan on one arm and ten US nickels sealed inside the other. No spring, no battery, nothing to wear out.
 
-*The physics.* The egg turns the beam until the nickels, swinging outward, push back exactly as hard: two torques in balance. The pan hangs level with the pivot, which makes the needle move the same distance for every gram. A US nickel weighs 5.000 g, so most of the counterweight does not depend on your printer, and you can check the dial yourself: eleven nickels in the pan should read 55 g. Sources: [1](https://www.ams.usda.gov/sites/default/files/media/Shell_Egg_Standard%5B1%5D.pdf).
+*The physics.* The egg turns the beam until the nickels, swinging outward, push back exactly as hard: two torques in balance. The pan hangs level with the pivot, which makes the needle move the same distance for every gram. A US nickel weighs 5.000 g, so most of the counterweight does not depend on your printer, and you can check the dial yourself: eleven nickels in the pan should read 55 g. Sources: [1](https://www.ams.usda.gov/sites/default/files/media/Shell_Egg_Standard%5B1%5D.pdf), [15](https://www.cdc.gov/healthy-pets/about/backyard-poultry.html).
 
 ### Egg Roll-Off (ready to print)
 
@@ -223,7 +223,7 @@ Models for hatching season, 4-H and kitchen-table biology.
 
 A low bridge that a phone slides under, with a loose cup in the middle that settles onto the phone around its flashlight and seats an egg on top.
 
-*The lesson.* In a dark room the shell glows and the inside shows: the air cell at the blunt end, hairline cracks and, in an incubated fertile egg, a spreading web of veins by the end of the first week. Pencil the air cell’s outline on the shell each week and watch it grow as water leaves through the pores.
+*The lesson.* In a dark room the shell glows and the inside shows: the air cell at the blunt end, hairline cracks and, in an incubated fertile egg, a spreading web of veins by the end of the first week. Pencil the air cell’s outline on the shell each week and watch it grow as water leaves through the pores. Sources: [15](https://www.cdc.gov/healthy-pets/about/backyard-poultry.html).
 
 ### Inside the Egg
 
@@ -312,3 +312,6 @@ A slotted board and a set of name tiles, mounted where the kids can reach and th
 11. Wright D, Boije H, Meadows JRS, et al. (2009). Copy number variation in intron 1 of SOX5 causes the Pea-comb phenotype in chickens. PLoS Genetics 5:e1000512. <https://doi.org/10.1371/journal.pgen.1000512>
 12. Imsland F, Feng C, Boije H, et al. (2012). The Rose-comb mutation in chickens constitutes a structural rearrangement causing both altered comb morphology and defective sperm motility. PLoS Genetics 8:e1002775. <https://doi.org/10.1371/journal.pgen.1002775>
 13. McGeer T (1990). Passive dynamic walking. International Journal of Robotics Research 9(2):62–82. <https://doi.org/10.1177/027836499000900206>
+14. George DR, Finn RD, Graham KM, Mul MF, Maurer V, Moro CV, Sparagano OAE (2015). Should the poultry red mite Dermanyssus gallinae be of wider concern for veterinary and medical science? Parasites & Vectors 8:178. <https://doi.org/10.1186/s13071-015-0768-7>
+15. Centers for Disease Control and Prevention (2025). Backyard Poultry. Healthy Pets, Healthy People. <https://www.cdc.gov/healthy-pets/about/backyard-poultry.html>
+16. Centers for Disease Control and Prevention (2024). How to Safely Clean and Sanitize with Bleach. <https://www.cdc.gov/natural-disasters/safety/how-to-safely-clean-and-sanitize-with-bleach.html>

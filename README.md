@@ -41,6 +41,26 @@ Every design here is drawn to the same rules.
    have not been lab tested, and nobody has printed them yet. Have a qualified adult look over
    anything that carries weight or goes to a child before it is used.
 
+## Before the coop gear goes up
+
+The coop gear went through the same kind of safety review on screen, and was changed after it.
+Nobody has printed or load-tested it. Each card in the gallery lists its notes; these are the ones
+that matter most:
+
+- **The roost brackets are for hens only**, and say so on the part. The limit is 15 kg on each
+  bracket, bar included: one pair for a bar up to 4 ft long and six hens. An adult's weight is
+  several times what a bracket is estimated to carry, and it would break without warning. Where
+  people might lean or climb on the roost, use steel joist hangers or a wooden ledger instead.
+- **Solid wood behind the brackets.** Their screws need wood at least 1-1/2 in thick. On studs
+  and thin sheathing, screw a 2×4 backer flat across two studs first.
+- **No screw point may show.** The sign and name plate take 1/2 in screws. Check the far side of
+  any wall, most of all inside a nest box, where eggs are collected by feel.
+- **Red mites bite people.** Bag a used mite card at the roost, count it outdoors, and wash your
+  hands.
+- **Eggs from the nest carry germs.** Wash the Egg Armor by hand after each use. If an egg breaks
+  in it, throw the egg away and sanitize the capsule or bin it.
+- **Do not look into the lit candler cup.** Set the egg on it before the light goes on.
+
 ## Before a child uses the physics lab
 
 The four demos went through a safety review on screen, and parts were made thicker, blunter and
@@ -77,7 +97,7 @@ The print files are in `docs/models/`, one folder per kit (`coop-gear`, `physics
 - `view/` holds display meshes for the gallery's 3D viewer. They are not for printing.
 
 The gallery's print notes list the settings behind the 3MF files. Printing all nine takes about
-1.5 kg of filament: roughly 950 g of PETG and 560 g of PLA.
+1.65 kg of filament: roughly 1.1 kg of PETG and 560 g of PLA.
 
 ## Check the numbers yourself
 
@@ -129,12 +149,12 @@ redraws the card pictures from the STL files. Everything the gallery shows comes
 `docs/assets/catalog.js`; add an entry there to add a card.
 
 ```bash
-node tools/import-lab.mjs path/to/export --dry
+node tools/import-kit.mjs physics-lab path/to/export --dry
 ```
 
-shows what a fresh CAD export of the physics lab would put in `docs/models/physics-lab`: the print
-plates, each part laid as printed, the STEP files and the display meshes. Drop `--dry` to write
-them.
+shows what a fresh CAD export of a kit would put in `docs/models/`: the print plates, each part
+laid as printed, the STEP files and the display meshes. The kit is `physics-lab` or `coop-gear`.
+Drop `--dry` to write them.
 
 To publish the site, turn on GitHub Pages for this repository: **Settings → Pages → Deploy from a
 branch → `main`, folder `/docs`**.
