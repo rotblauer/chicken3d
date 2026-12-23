@@ -8,7 +8,10 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const byId = new Map(ITEMS.map((it) => [it.id, it]));
 const ready = ITEMS.filter((it) => it.status === 'ready');
+const bench = ITEMS.filter((it) => it.status === 'prototype');
 const roost = ITEMS.filter((it) => it.status === 'roost');
+// Ready items and prototypes both have a model to show; ideas on the roost do not.
+const modelled = (it) => (it.status === 'ready' || it.status === 'prototype') && !!it.model;
 const fileUrl = (item, file, ext) => `models/${item.model.kit}/${file}.${ext}`;
 
 // ---- page furniture ----------------------------------------------------------------------
@@ -17,7 +20,7 @@ $$('[data-mark]').forEach((el) => (el.innerHTML = mark()));
 $$('[data-repo]').forEach((el) => (el.href = REPO));
 $$('[data-issues]').forEach((el) => (el.href = `${REPO}/issues`));
 $$('[data-license]').forEach((el) => (el.href = `${REPO}/blob/main/${el.dataset.license}`));
-const counts = { all: ITEMS.length, ready: ready.length, roost: roost.length };
+const counts = { all: ITEMS.length, ready: ready.length, bench: bench.length, roost: roost.length };
 $$('[data-count]').forEach((el) => (el.textContent = counts[el.dataset.count]));
 
 $('[data-hero]').innerHTML = `
@@ -35,8 +38,9 @@ $('[data-hero]').innerHTML = `
 const aisleTag = (item) => `<span class="tag ${item.aisle}">${esc(AISLES[item.aisle].name)}</span>`;
 
 function card(item) {
-  const isReady = item.status === 'ready';
-  const art = isReady && item.model
+  const isReady = modelled(item);
+  const flag = item.status === 'prototype' ? '<span class="flag">Prototype</span>' : '';
+  const art = isReady
     ? `<img src="${fileUrl(item, item.id, 'png')}" alt="" loading="lazy" width="640" height="480">`
     : pictogram(item.icon || item.id);
   const chips = isReady && item.print
@@ -44,7 +48,7 @@ function card(item) {
     : '';
   return `
     <a class="card ${item.aisle} ${isReady ? 'is-ready' : ''}" href="#/${item.id}" data-aisle="${item.aisle}">
-      <span class="art">${art}</span>
+      <span class="art">${art}${flag}</span>
       <span class="body">
         ${aisleTag(item)}
         <span class="name">${esc(item.name)}</span>
@@ -55,6 +59,9 @@ function card(item) {
 }
 
 $('[data-grid="ready"]').innerHTML = ready.map(card).join('');
+// The workbench only shows while something is on it.
+$('[data-grid="bench"]').innerHTML = bench.map(card).join('');
+$$('[data-bench]').forEach((el) => (el.hidden = !bench.length));
 $('[data-grid="roost"]').innerHTML = roost.map(card).join('');
 
 // Aisle filter for the ideas.
@@ -96,7 +103,8 @@ function refsHtml(item) {
 }
 
 function sheetHtml(item) {
-  const m = item.status === 'ready' ? item.model : null;
+  const m = modelled(item) ? item.model : null;
+  const proto = item.status === 'prototype';
   const stage = m
     ? `<div class="stage ${item.aisle}">
          <div class="stage-view">
@@ -123,6 +131,25 @@ function sheetHtml(item) {
   const care = item.care?.length
     ? `<h3>Safety notes</h3><ul class="care">${item.care.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>`
     : '';
+  const notice = item.notice ? `<p class="notice"><b>${proto ? 'Prototype.' : 'Heads up.'}</b> ${esc(item.notice)}</p>` : '';
+  const clip = m && item.video
+    ? `<h3>${esc(item.video.title)}</h3>
+       <video class="clip" controls muted playsinline preload="none" width="1280" height="720"
+              poster="${fileUrl(item, item.video.file, 'jpg')}" aria-label="${esc(item.video.alt)}">
+         <source src="${fileUrl(item, item.video.file, 'mp4')}" type="video/mp4">
+       </video>
+       <p class="terms">${esc(item.video.note)}</p>`
+    : '';
+  const issueUrl = (a) => `${REPO}/issues/new?title=${encodeURIComponent(a.issueTitle)}&body=${encodeURIComponent(a.issueBody)}`;
+  const ask = item.ask
+    ? `<h3>${esc(item.ask.title)}</h3>
+       <div class="ask-box">
+         <p>${esc(item.ask.lead)}</p>
+         <ol>${item.ask.questions.map((q) => `<li>${esc(q)}</li>`).join('')}</ol>
+         <p><a class="btn small" rel="noopener" href="${issueUrl(item.ask)}">${esc(item.ask.button)}</a></p>
+         <p class="terms">${esc(item.ask.foot)}</p>
+       </div>`
+    : '';
   const downloads = m
     ? `<h3>Files</h3>
        <ul class="files">
@@ -131,22 +158,26 @@ function sheetHtml(item) {
             <a href="${fileUrl(item, p.file, 'step')}" download>STEP</a></li>`).join('')}
          ${m.threeMf.map((f) => `<li><span>${esc(f.label)}</span><a href="${fileUrl(item, f.file, '3mf')}" download>3MF</a></li>`).join('')}
        </ul>
+       ${proto ? '<p class="terms">These are a prototype’s files. Read its safety notes before you print, and have someone qualified check it before it is used.</p>' : ''}
        <p class="terms">Free to print, share and change with credit to CatShack Chickens (<a href="${REPO}/blob/main/LICENSE-CC-BY-4.0" rel="noopener">CC BY 4.0</a>).</p>`
     : `<p class="ask"><a class="btn small" href="${REPO}/issues/new?title=${encodeURIComponent('Build next: ' + item.name)}" rel="noopener">Ask for this one next</a></p>`;
 
   return `
     ${stage}
     <div class="copy">
-      <p class="kicker">${aisleTag(item)}<span class="state">${m ? 'Ready to print' : 'On the roost'}</span></p>
+      <p class="kicker">${aisleTag(item)}<span class="state">${proto ? 'Prototype, not ready' : m ? 'Ready to print' : 'On the roost'}</span></p>
       <h2 id="sheet-title">${esc(item.name)}</h2>
       <p class="hook">${esc(item.hook)}</p>
+      ${notice}
       <p>${esc(item.what)}</p>
+      ${clip}
       <h3>${esc(item.whyLabel || 'Why')}</h3>
       <p>${esc(item.why)}</p>
       ${refsHtml(item)}
       ${proof}
       ${print}
       ${care}
+      ${ask}
       ${downloads}
     </div>`;
 }
@@ -178,7 +209,7 @@ function openSheet(item) {
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
   sheet.scrollTop = 0;
-  if (item.status === 'ready' && item.model) showView(item, 0);
+  if (modelled(item)) showView(item, 0);
 }
 
 function closeViewer() {

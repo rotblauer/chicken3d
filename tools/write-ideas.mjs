@@ -11,12 +11,13 @@ import { AISLES, ITEMS, SOURCES } from '../docs/assets/catalog.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ready = ITEMS.filter((it) => it.status === 'ready').length;
+const bench = ITEMS.filter((it) => it.status === 'prototype').length;
 const keys = Object.keys(SOURCES);
 
 const lines = [
   '# The brainstorm',
   '',
-  `${ITEMS.length} things worth printing for a backyard flock. ${ready} are modelled and ready to download; the rest are waiting their turn.`,
+  `${ITEMS.length} things worth printing for a backyard flock. ${ready} are modelled and ready to download${bench ? `, ${bench} ${bench === 1 ? 'is a prototype' : 'are prototypes'} with a problem still open,` : ';'} the rest are waiting their turn.`,
   'None of them touch feed or water.',
   '',
   'This page is written by `tools/write-ideas.mjs` from `docs/assets/catalog.js`. Edit the catalog, not this file.',
@@ -25,14 +26,16 @@ const lines = [
 
 for (const [key, aisle] of Object.entries(AISLES)) {
   lines.push(`## ${aisle.name}`, '', aisle.line, '');
-  for (const status of ['ready', 'roost']) {
+  for (const status of ['ready', 'prototype', 'roost']) {
     for (const it of ITEMS.filter((x) => x.aisle === key && x.status === status)) {
       const refs = (it.refs || []).map((r) => `[${keys.indexOf(r) + 1}](${SOURCES[r].url})`).join(', ');
+      const label = { ready: ' (ready to print)', prototype: ' (prototype, not ready)', roost: '' }[status];
       lines.push(
-        `### ${it.name}${status === 'ready' ? ' (ready to print)' : ''}`,
+        `### ${it.name}${label}`,
         '',
         `**${it.hook}**`,
         '',
+        ...(it.notice ? [`> **${status === 'prototype' ? 'Prototype' : 'Heads up'}.** ${it.notice}`, ''] : []),
         it.what,
         '',
         `*${it.whyLabel}.* ${it.why}${refs ? ` Sources: ${refs}.` : ''}`,

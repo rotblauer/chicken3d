@@ -4,9 +4,12 @@
 //
 //   node tools/import-kit.mjs physics-lab <export-dir> [--dry] [--out <dir>]
 //   node tools/import-kit.mjs coop-gear <export-dir> [--dry] [--out <dir>]
+//   node tools/import-kit.mjs hen-swing <export-dir> [--dry] [--out <dir>]
 //
 // An export folder holds the kit's print plates (*-plate-N.3mf), an STL and a STEP of each part
-// in its own axes, and assembled/ with an STL of each item put together. This writes:
+// in its own axes, and assembled/ with an STL of each item put together. The hen swing's export
+// is laid out a little differently: parts/ (STL and STEP), on-bed/ (each part laid as it prints)
+// and bodies/ (every body of the hung swing as its own STL, in the assembly's axes). This writes:
 //   <plate>.3mf            the print plates, renamed for what is on them
 //   <part>.stl             every printed part, laid as it prints
 //   <part>.step            the CAD file of every printed part
@@ -25,8 +28,8 @@ const dry = args.includes('--dry');
 const outAt = args.indexOf('--out');
 const outArg = outAt >= 0 ? args.splice(outAt, 2)[1] : null;
 const [kit, exportDir] = args.filter((a) => !a.startsWith('--'));
-if (!['physics-lab', 'coop-gear'].includes(kit) || !exportDir) {
-  console.error('usage: node tools/import-kit.mjs physics-lab|coop-gear <export-dir> [--dry] [--out <dir>]');
+if (!['physics-lab', 'coop-gear', 'hen-swing'].includes(kit) || !exportDir) {
+  console.error('usage: node tools/import-kit.mjs physics-lab|coop-gear|hen-swing <export-dir> [--dry] [--out <dir>]');
   process.exit(1);
 }
 const outDir = path.resolve(outArg ?? path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'docs', 'models', kit));
@@ -369,8 +372,63 @@ function importCoop() {
   }
 }
 
+// ================================================================ hen swing
+function importSwing() {
+  // Parts: each cap is one two-colour object, so its published STL and STEP are the one-piece ones.
+  console.log('PARTS');
+  for (const [name, laid, step] of [
+    ['roof-fish', 'on-bed/roof_fish.stl', 'parts/roof_fish.step'],
+    ['cat-cap-left', 'on-bed/cat_cap_left.stl', 'parts/cat_cap_left_one_piece.step'],
+    ['cat-cap-right', 'on-bed/cat_cap_right.stl', 'parts/cat_cap_right_one_piece.step'],
+  ]) {
+    if (!existsSync(path.join(exportDir, laid)) || !existsSync(path.join(exportDir, step))) { problems.push(`no files for ${name}`); continue; }
+    copy(path.join(exportDir, laid), path.join(outDir, `${name}.stl`));
+    copy(path.join(exportDir, step), path.join(outDir, `${name}.step`));
+    console.log(`  ${name.padEnd(16)} ${(vol(laid) / 1000).toFixed(2).padStart(7)} cm3   ${span(stl(laid)).text}`);
+  }
+
+  console.log('PLATES');
+  for (const f of platesIn(exportDir)) {
+    const names = [...new Set(readPlate(path.join(exportDir, f)).map((i) => i.name))];
+    const name = names.every((n) => /^Roof fish$/.test(n)) ? 'roof-fish' : names.every((n) => /^Cat/.test(n)) ? 'cat-caps' : null;
+    if (!name) { problems.push(`plate ${f}: cannot name a plate holding ${names.join(', ')}`); continue; }
+    copy(path.join(exportDir, f), path.join(outDir, `${name}.3mf`));
+    console.log(`  ${f.replace(/^.*plate-/, 'plate ').replace('.3mf', '').padEnd(9)} -> ${name}.3mf   ${names.join(', ')}`);
+  }
+
+  // Views. The export gives every body its own file in the assembly's axes, so nothing has to be told apart.
+  console.log('VIEWS');
+  const body = (...names) => Float64Array.from(names.flatMap((n) => [...stl(`bodies/${n}.stl`)]));
+  const view = (name, soup) => { writeSTL(path.join(outDir, 'view', `${name}.stl`), soup, 'CatShack Chickens display mesh'); console.log(`  view/${name.padEnd(24)} ${String(soup.length / 9).padStart(6)} triangles   ${span(soup).text}`); };
+  const whole = { 'swing-bar': body('bar'), 'swing-caps': body('cap_left', 'cap_right'), 'swing-faces': body('face_left', 'face_right'), 'swing-ropes': body('rope_left', 'rope_right'), 'swing-fish': body('fish_left', 'fish_right'), 'swing-knots': body('knot_left', 'knot_right'), 'swing-mesh': body('roof_mesh') };
+  for (const [name, soup] of Object.entries(whole)) view(name, soup);
+
+  // The same swing with its ropes drawn short, so that a card's picture can show both ends at a
+  // readable size. The roof, fish and knots come down together; the ropes are redrawn to reach them.
+  const roofZ = span(whole['swing-mesh']).hi[2], drop = roofZ - 1000;
+  const lower = (soup) => Float64Array.from(soup, (v, i) => (i % 3 === 2 ? v - drop : v));
+  view('short-fish', lower(whole['swing-fish']));
+  view('short-knots', lower(whole['swing-knots']));
+  view('short-mesh', lower(whole['swing-mesh']));
+  const ropes = [];
+  for (const side of ['rope_left', 'rope_right']) {
+    const s = span(stl(`bodies/${side}.stl`)), x = (s.lo[0] + s.hi[0]) / 2, y = (s.lo[1] + s.hi[1]) / 2, z0 = s.lo[2], z1 = s.hi[2] - drop, r = 3, n = 12;
+    for (let k = 0; k < n; k++) {
+      const a = (2 * Math.PI * k) / n, b = (2 * Math.PI * (k + 1)) / n;
+      const p = (t, z) => [x + r * Math.cos(t), y + r * Math.sin(t), z];
+      ropes.push(...p(a, z0), ...p(b, z0), ...p(a, z1), ...p(b, z0), ...p(b, z1), ...p(a, z1), x, y, z0, ...p(b, z0), ...p(a, z0), x, y, z1, ...p(a, z1), ...p(b, z1));
+    }
+  }
+  view('short-ropes', Float64Array.from(ropes));
+
+  // One cap laid as it prints, in its two colours. The other differs only in its lettering.
+  view('print-cap-left-body', Float64Array.from(stl('on-bed/cat_cap_left_body.stl')));
+  view('print-cap-left-face', Float64Array.from(stl('on-bed/cat_cap_left_face.stl')));
+}
+
 if (kit === 'physics-lab') importLab();
-else importCoop();
+else if (kit === 'coop-gear') importCoop();
+else importSwing();
 
 // ---------------------------------------------------------------- what is left over
 if (existsSync(outDir)) {

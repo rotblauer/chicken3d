@@ -10,7 +10,8 @@ demos that look like cheating, and models for hatching season.
 ## What's here
 
 Thirty-five ideas, sorted into three aisles. Nine are modelled, checked and ready to download.
-The rest are written up in the gallery and in [IDEAS.md](IDEAS.md), waiting their turn.
+One more is a prototype on the workbench. The rest are written up in the gallery and in
+[IDEAS.md](IDEAS.md), waiting their turn.
 
 | Ready to print | Aisle | What it does |
 | --- | --- | --- |
@@ -23,6 +24,15 @@ The rest are written up in the gallery and in [IDEAS.md](IDEAS.md), waiting thei
 | Pocket Egg Armor | Coop gear | A cat-eared capsule that carries one egg through the chores. |
 | Coop Sign & Name Plate | Coop gear | A two-colour CatShack Chickens sign and a matching name plate. |
 | Egg Candler Cup | Chicken school | Sits on a phone flashlight so you can see inside an egg. |
+
+### On the workbench
+
+A prototype is modelled and checked on screen, but it is not ready: something about it is still
+open. Its card says what is wrong with it and asks what you would change.
+
+| Prototype | What it does | What is still open |
+| --- | --- | --- |
+| Hen Swing | A perch on two ropes for an Omlet walk-in run, with cat-head caps, roof fish and a short film of it in use. | As drawn it hangs from the roof mesh alone, which Omlet limits to 3 kg, so it is for bantams only. A version that hangs from a roof pole is the open question. |
 
 ## House rules
 
@@ -89,7 +99,8 @@ Each card in the gallery lists the notes for that demo.
 Everything fits a 256 mm bed and was laid out for a Bambu Lab P2S with a 0.4 mm nozzle. Other
 printers of that size should cope.
 
-The print files are in `docs/models/`, one folder per kit (`coop-gear`, `physics-lab`).
+The print files are in `docs/models/`, one folder per kit (`coop-gear`, `physics-lab`,
+`hen-swing`).
 
 - `*.3mf` are build plates ready to slice, with walls, infill and colours already set.
 - `*.stl` are the single parts, laid the way they print, if you would rather slice them yourself.
@@ -153,8 +164,15 @@ node tools/import-kit.mjs physics-lab path/to/export --dry
 ```
 
 shows what a fresh CAD export of a kit would put in `docs/models/`: the print plates, each part
-laid as printed, the STEP files and the display meshes. The kit is `physics-lab` or `coop-gear`.
-Drop `--dry` to write them.
+laid as printed, the STEP files and the display meshes. The kit is `physics-lab`, `coop-gear` or
+`hen-swing`. Drop `--dry` to write them.
+
+```bash
+node tools/swing-video.mjs
+```
+
+redraws the hen swing's short film from its display meshes. That one needs two outside programs,
+ffmpeg and ImageMagick; everything else here needs only Node.
 
 To publish the site, turn on GitHub Pages for this repository: **Settings → Pages → Deploy from a
 branch → `main`, folder `/docs`**.

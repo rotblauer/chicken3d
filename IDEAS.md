@@ -1,6 +1,6 @@
 # The brainstorm
 
-35 things worth printing for a backyard flock. 9 are modelled and ready to download; the rest are waiting their turn.
+35 things worth printing for a backyard flock. 9 are modelled and ready to download, 1 is a prototype with a problem still open, the rest are waiting their turn.
 None of them touch feed or water.
 
 This page is written by `tools/write-ideas.mjs` from `docs/assets/catalog.js`. Edit the catalog, not this file.
@@ -40,6 +40,16 @@ A cat-eared capsule with a belt clip, for the egg you find after the basket has 
 A two-colour CatShack Chickens sign with the cat-eared shack mark, and a matching name plate for nest boxes and roost spots.
 
 *Why you want it.* It is the first thing visitors see and the easiest two-colour print to get right: the lettering is its own part, so the AMS only swaps where it has to.
+
+### Hen Swing (prototype, not ready)
+
+**A perch on two ropes, with two cats to hold it and two fish to hang it.**
+
+> **Prototype.** As drawn it hangs from the roof mesh alone, and Omlet’s limit for that is 3 kg. The swing itself weighs about 0.9 kg, so it is for bantams only: about 2 kg of bird. One standard hen takes it past the limit.
+
+A swing for an Omlet walk-in run. A wooden 2×2 hangs level on two ropes. A cat-head cap on each end hides the rope’s knot, and each rope goes up through the roof mesh to a fish that lies across two wires.
+
+*Why you want it.* Hens with something to do peck each other less, and a swing is cheap entertainment for both species. The ropes are long, so it swings slowly: about two and a half seconds there and back, whoever is sitting on it. Sources: [17](https://www.omlet.co.uk/files/public/manual/2026/02/adjustable-hanger-for-feeders-and-waterers-instruction-manual-designed-by-omlet.pdf), [18](https://www.omlet.co.uk/files/public/manual/2026/02/support-pole-for-walk-in-run-instruction-manual-designed-by-omlet-usa.pdf).
 
 ### Mesh Buttons
 
@@ -96,14 +106,6 @@ A mount and overhanging hood that sheds dust and keeps the lens out of the firin
 The closing door pushes one end of a lever and a flag swings up above the roofline. No batteries, no app.
 
 *Why you want it.* You can answer “did I shut the chickens in?” from the kitchen window.
-
-### Hen Swing Ends
-
-**End caps that turn a branch and two ropes into a swing.**
-
-Chunky caps that clamp a branch or dowel and hide the rope knots inside, where no beak can worry them loose.
-
-*Why you want it.* Hens with something to do peck each other less. A swing is cheap entertainment for both species.
 
 ## Physics lab
 
@@ -315,3 +317,5 @@ A slotted board and a set of name tiles, mounted where the kids can reach and th
 14. George DR, Finn RD, Graham KM, Mul MF, Maurer V, Moro CV, Sparagano OAE (2015). Should the poultry red mite Dermanyssus gallinae be of wider concern for veterinary and medical science? Parasites & Vectors 8:178. <https://doi.org/10.1186/s13071-015-0768-7>
 15. Centers for Disease Control and Prevention (2025). Backyard Poultry. Healthy Pets, Healthy People. <https://www.cdc.gov/healthy-pets/about/backyard-poultry.html>
 16. Centers for Disease Control and Prevention (2024). How to Safely Clean and Sanitize with Bleach. <https://www.cdc.gov/natural-disasters/safety/how-to-safely-clean-and-sanitize-with-bleach.html>
+17. Omlet Ltd. Adjustable Hanger for Feeders and Waterers: assembly guide. Its DOs and DON’Ts give the limits for hanging from mesh and from poles. <https://www.omlet.co.uk/files/public/manual/2026/02/adjustable-hanger-for-feeders-and-waterers-instruction-manual-designed-by-omlet.pdf>
+18. Omlet Ltd (2025). Walk In Run Support Pole: assembly guide. <https://www.omlet.co.uk/files/public/manual/2026/02/support-pole-for-walk-in-run-instruction-manual-designed-by-omlet-usa.pdf>

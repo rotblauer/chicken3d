@@ -26,6 +26,7 @@
     </a>
     <nav aria-label="Sections">
       <a href="#flock">Starter flock</a>
+      <a href="#bench" data-bench>Workbench</a>
       <a href="#roost">On the roost</a>
       <a href="#rules">House rules</a>
       <a href="#print">Print notes</a>
@@ -50,7 +51,8 @@
         </p>
         <ul class="tally" aria-label="At a glance">
           <li><b data-count="ready">9</b> ready to print</li>
-          <li><b data-count="roost">26</b> on the roost</li>
+          <li data-bench><b data-count="bench">1</b> on the workbench</li>
+          <li><b data-count="roost">25</b> on the roost</li>
           <li><b>0</b> feeders or drinkers</li>
         </ul>
       </div>
@@ -64,6 +66,15 @@
         <p>Modelled in CAD, checked for printing on a 256 mm bed, and simulated where the physics is the point. Open one to turn it over in 3D and download the files. Nobody has printed these yet, so <a data-issues href="https://github.com/rotblauer/chicken3d/issues">be the first and say how it went</a>.</p>
       </div>
       <div class="grid big" data-grid="ready"></div>
+    </section>
+
+    <section id="bench" class="band" data-bench>
+      <div class="heading">
+        <p class="eyebrow">Modelled, not ready</p>
+        <h2>On the workbench</h2>
+        <p>Prototypes: drawn in CAD and checked on screen, each with a problem still open. Open one to see it move, read what is wrong with it, and say what you would change.</p>
+      </div>
+      <div class="grid big" data-grid="bench"></div>
     </section>
 
     <section id="roost" class="band">
