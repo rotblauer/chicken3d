@@ -35,11 +35,16 @@ const F = {
   eggshell: '#f4efe2',
   // Things in a view that are not printed.
   wood: '#c9a877',
+  rope: '#d8ccb2',
+  wire: '#4f7a5e',
   steel: '#a7adb5',
   card: '#c7a06e',
 };
 
 // status 'ready' = modelled, checked and downloadable. 'roost' = an idea waiting its turn.
+// 'prototype' = modelled, with a problem still open: it sits on the workbench, never among the
+// ready items, and says what is wrong with it in `notice`. It may also carry `video` (a short
+// film beside the print files) and `ask` (questions for whoever would use it).
 //
 // A ready item carries a `model`:
 //   kit      folder under docs/models/
@@ -634,15 +639,109 @@ export const ITEMS = [
     why: 'You can answer “did I shut the chickens in?” from the kitchen window.',
     whyLabel: 'Why you want it',
   },
+  // The swing began as an idea here ("Hen Swing Ends"). It is now a prototype on the workbench:
+  // modelled and checked on screen, with a problem still open, so it is not listed as ready.
   {
-    id: 'swing-ends',
+    id: 'hen-swing',
     aisle: 'coop',
-    status: 'roost',
-    name: 'Hen Swing Ends',
-    hook: 'End caps that turn a branch and two ropes into a swing.',
-    what: 'Chunky caps that clamp a branch or dowel and hide the rope knots inside, where no beak can worry them loose.',
-    why: 'Hens with something to do peck each other less. A swing is cheap entertainment for both species.',
+    status: 'prototype',
+    name: 'Hen Swing',
+    hook: 'A perch on two ropes, with two cats to hold it and two fish to hang it.',
+    notice: 'As drawn it hangs from the roof mesh alone, and Omlet’s limit for that is 3 kg. The swing itself weighs about 0.9 kg, so it is for bantams only: about 2 kg of bird. One standard hen takes it past the limit.',
+    what: 'A swing for an Omlet walk-in run. A wooden 2×2 hangs level on two ropes. A cat-head cap on each end hides the rope’s knot, and each rope goes up through the roof mesh to a fish that lies across two wires.',
+    why: 'Hens with something to do peck each other less, and a swing is cheap entertainment for both species. The ropes are long, so it swings slowly: about two and a half seconds there and back, whoever is sitting on it.',
     whyLabel: 'Why you want it',
+    refs: ['omlethanger', 'omletpole'],
+    video: {
+      file: 'hen-swing-film',
+      title: 'See it swing',
+      alt: 'A short film. A bantam hops onto the swing and rides it, then close views of the cat-head caps and the roof fish, then its six warnings and a question.',
+      note: 'About a minute, no sound. The film is drawn from the model: nobody has built the swing yet.',
+    },
+    model: {
+      kit: 'hen-swing',
+      views: [
+        {
+          label: 'Hanging, ropes drawn short',
+          look: [-0.5, 0.3],
+          parts: [
+            { file: 'view/swing-bar', color: F.wood },
+            { file: 'view/swing-caps', color: F.barn },
+            { file: 'view/swing-faces', color: F.cream },
+            { file: 'view/short-ropes', color: F.rope },
+            { file: 'view/short-fish', color: F.yolk },
+            { file: 'view/short-knots', color: F.rope },
+            { file: 'view/short-mesh', color: F.wire },
+          ],
+        },
+        {
+          label: 'Full height',
+          look: [-0.5, 0.08],
+          parts: [
+            { file: 'view/swing-bar', color: F.wood },
+            { file: 'view/swing-caps', color: F.barn },
+            { file: 'view/swing-faces', color: F.cream },
+            { file: 'view/swing-ropes', color: F.rope },
+            { file: 'view/swing-fish', color: F.yolk },
+            { file: 'view/swing-knots', color: F.rope },
+            { file: 'view/swing-mesh', color: F.wire },
+          ],
+        },
+        {
+          label: 'Cap, as printed',
+          look: [-0.4, 0.8],
+          parts: [
+            { file: 'view/print-cap-left-body', color: F.barn },
+            { file: 'view/print-cap-left-face', color: F.cream },
+          ],
+        },
+        { label: 'Fish, as printed', look: [-0.4, 0.75], parts: [{ file: 'roof-fish', color: F.yolk }] },
+      ],
+      parts: [
+        { name: 'Cat-head cap, left (HENS)', file: 'cat-cap-left', qty: 1 },
+        { name: 'Cat-head cap, right (ONLY)', file: 'cat-cap-right', qty: 1 },
+        { name: 'Roof fish', file: 'roof-fish', qty: 2 },
+      ],
+      threeMf: [
+        { label: 'Both caps, two colours', file: 'cat-caps' },
+        { label: 'Both fish', file: 'roof-fish' },
+      ],
+    },
+    print: {
+      chips: ['ASA', 'No supports', '423 g'],
+      notes: 'ASA for a run in the sun; PETG will do under a cover. Each cap prints lying on its back with the cat’s face up, in a second colour if the printer has one. The fish print solid, back down, and a brim helps their ends stay on the bed. You also need a 2×2 cut to 500 mm (19-11/16 in) and two lengths of 1/4 in solid-braid polyester rope, about 2 m (6 ft 7 in) each for a full-height run. Clamp the bar before you drill it, and use a cap only to mark where the rope holes go. Seal each cut rope end with tape and a drop of super glue, not a flame. Omlet is its maker’s trademark: this is not their design, and they have not approved it.',
+    },
+    care: [
+      'Bantams only as drawn. Omlet’s hanger guide allows 3 kg hung from wire mesh alone and 15 kg from a roof pole, and this hangs from mesh. The swing and its birds together must stay under 3 kg.',
+      'Hens only, and it says so on the caps. Nobody sits, pulls or hangs on it, and children are in the run only with an adult. The swing’s own parts are estimated to take far more than the roof is allowed to carry, so the roof would give first.',
+      'Two long ropes are a strangling risk to a child, as on any swing. Keep them taut, with no loops and no loose tails.',
+      'Hang it at least 3 ft clear of walls and mesh, and out of the path you walk: the bar sits at shin height.',
+      'Before any bird uses it, hang a full 2-litre bottle of water from the middle of the bar for a minute and watch the roof, the fish and the knots. If anything creeps, cracks or sags, take the swing down.',
+      'Start it low, about a foot off the ground. Each month look over the ropes, the knots and the fish, and replace rope that frays.',
+    ],
+    ask: {
+      title: 'Have a say',
+      lead: 'This prototype stops where the questions start. If you keep hens in an Omlet run, your answers decide what gets drawn next.',
+      questions: [
+        'Would you rather it hung from a roof pole? Omlet’s guide allows 15 kg from a pole, which would leave room for standard hens.',
+        'One hen or two? The perch has 387 mm between the caps, which is room for one standard hen or two bantams.',
+        'What does your run measure? Its height, the thickness of the roof wire, the size of one opening and the diameter of a roof pole would settle the fit.',
+      ],
+      button: 'Answer on GitHub',
+      issueTitle: 'Hen swing: what I would change',
+      issueBody: 'Pole version, yes or no:\nOne hen or two:\nRoof wire thickness, mm:\nOne roof opening, mm by mm:\nRoof pole diameter, mm:\nWhich Omlet run, and how tall:\nAnything else:\n',
+      foot: 'No GitHub account? Tell whoever sent you this page.',
+    },
+    proof: [
+      ['Weight of the swing', 'about 0.9 kg'],
+      ['Room for birds under Omlet’s mesh limit', 'about 2 kg'],
+      ['A 30 kg pull on one fish alone', 'estimated margin 8.8, against a target of 3. That is the fish, not the roof.'],
+      ['One hen and the swing, held a season', 'estimated margin 20'],
+      ['Rope points', '450 mm apart: 9 openings of 50 mm, or 6 of 75 mm'],
+      ['Each fish needs an opening of at least', '44 × 52 mm'],
+      ['One swing there and back', 'about 2.6 s on a full-height run'],
+      ['Fit of the caps on a 2×2', 'sized by hand, not simulated'],
+    ],
   },
 
   // ---------------------------------------------------------------- physics lab, on the roost
@@ -902,5 +1001,13 @@ export const SOURCES = {
   cdcbleach: {
     cite: 'Centers for Disease Control and Prevention (2024). How to Safely Clean and Sanitize with Bleach.',
     url: 'https://www.cdc.gov/natural-disasters/safety/how-to-safely-clean-and-sanitize-with-bleach.html',
+  },
+  omlethanger: {
+    cite: 'Omlet Ltd. Adjustable Hanger for Feeders and Waterers: assembly guide. Its DOs and DON’Ts give the limits for hanging from mesh and from poles.',
+    url: 'https://www.omlet.co.uk/files/public/manual/2026/02/adjustable-hanger-for-feeders-and-waterers-instruction-manual-designed-by-omlet.pdf',
+  },
+  omletpole: {
+    cite: 'Omlet Ltd (2025). Walk In Run Support Pole: assembly guide.',
+    url: 'https://www.omlet.co.uk/files/public/manual/2026/02/support-pole-for-walk-in-run-instruction-manual-designed-by-omlet-usa.pdf',
   },
 };

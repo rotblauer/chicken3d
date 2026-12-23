@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Renders the gallery's card pictures straight from the print files.
 //
-//   node tools/render-thumbs.mjs            every ready item in docs/assets/catalog.js
+//   node tools/render-thumbs.mjs            every ready item and prototype in docs/assets/catalog.js
 //   node tools/render-thumbs.mjs egg-armor  just the named items
 //
 // A small software renderer with no dependencies: it reads the STLs, shades them the same way
@@ -227,7 +227,7 @@ function encodePNG(rgba, w, h) {
 }
 
 const wanted = process.argv.slice(2);
-const items = ITEMS.filter((it) => it.status === 'ready' && it.model && (!wanted.length || wanted.includes(it.id)));
+const items = ITEMS.filter((it) => (it.status === 'ready' || it.status === 'prototype') && it.model && (!wanted.length || wanted.includes(it.id)));
 if (!items.length) {
   console.error('Nothing to render: no ready item with print files matched.');
   process.exit(1);

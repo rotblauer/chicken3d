@@ -159,7 +159,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
   transition: transform 0.15s, box-shadow 0.15s;
 }
 .card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--drop); }
-.card[hidden] { display: none; }
+.card[hidden], [data-bench][hidden] { display: none; }
 .card .art { display: grid; place-items: center; aspect-ratio: 4 / 3; border-bottom: 1.5px solid var(--edge); }
 .card.coop .art, .stage.coop { background: color-mix(in srgb, var(--barn) 15%, var(--card)); }
 .card.lab .art, .stage.lab { background: color-mix(in srgb, var(--shell) 30%, var(--card)); }
@@ -255,6 +255,14 @@ dialog#sheet::backdrop { background: rgb(20 14 10 / 0.58); backdrop-filter: blur
 .proof div + div { border-top: 1.5px dashed var(--rule); }
 .proof dt { color: var(--muted); }
 .proof dd { margin: 0; font-weight: 700; }
+.notice { margin: 0; padding: 12px 14px; font-size: 0.96rem; background: color-mix(in srgb, var(--barn) 9%, var(--card)); border: 1.5px solid var(--edge); border-left: 6px solid var(--barn); border-radius: 12px; }
+.copy p.notice { color: var(--ink); }
+.card .art { position: relative; }
+.flag { position: absolute; top: 12px; left: 12px; font: 700 0.72rem/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; padding: 7px 10px; border-radius: 999px; background: var(--barn); color: #fffdf8; border: 1.5px solid var(--edge); }
+.clip { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #fbf4e6; border: 1.5px solid var(--edge); border-radius: 12px; }
+.ask-box { padding: 12px 14px; display: grid; gap: 8px; border: 1.5px dashed var(--edge); border-radius: 12px; font-size: 0.94rem; }
+.ask-box p, .ask-box ol { margin: 0; }
+.ask-box ol { padding-left: 1.25em; display: grid; gap: 6px; }
 .care { list-style: none; margin: 0; padding: 12px 14px; display: grid; gap: 8px; font-size: 0.94rem; border: 1.5px solid var(--edge); border-left: 6px solid var(--yolk); border-radius: 12px; }
 .care li { padding-left: 1.1em; position: relative; }
 .care li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 6px; height: 6px; border-radius: 50%; background: var(--barn); }
